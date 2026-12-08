@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>VPN Gratis VPNBook Baru</title>
+<style>
+:root{
+  --bg:#eef3f8; --panel:#ffffff; --panel2:#f4f8fb; --ink:#10233b; --muted:#5a6d82;
+  --line:#d7e2ec; --navy:#0a1f3d; --navy2:#0e2f5c; --teal:#00a887; --teal-d:#007a63;
+  --amber:#f5a623; --red:#d64545; --chip:#e6f4f1; --shadow:0 10px 30px rgba(10,31,61,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#081426; --panel:#0e2138; --panel2:#122a47; --ink:#eaf2fa; --muted:#a7bccd;
+    --line:#23405f; --chip:#10352f; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,[role="button"],select,summary,input{min-height:40px}
+a{color:var(--teal-d)}
+@media (prefers-color-scheme: dark){a{color:#3fd6b8}}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 48px}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 62%,#0b4f5e 100%);
+  color:#fff;border-radius:0 0 28px 28px;padding:34px 20px 26px;margin:0 -16px 20px;
+  box-shadow:var(--shadow)}
+.hero-in{max-width:1028px;margin:0 auto}
+.hero-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.shield{flex:0 0 auto;width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.10);
+  display:grid;place-items:center;border:1px solid rgba(255,255,255,.25)}
+.hero h1{margin:0;font-size:clamp(28px,6vw,44px);line-height:1.08;letter-spacing:-.5px}
+.hero h1 .gratis{color:#2fe0b8}
+.hero p.sub{margin:10px 0 0;color:#cfe2f2;font-size:16px;line-height:1.55;max-width:640px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:600}
+.badge b{color:#2fe0b8}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+  font:inherit;font-weight:700;font-size:15px;text-decoration:none;border-radius:12px;
+  padding:12px 18px;min-height:46px;transition:transform .12s ease,filter .12s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-outline{background:var(--panel);color:var(--ink);border:1.5px solid var(--line)}
+.btn-block{width:100%}
+.snapshot{margin-top:16px;font-size:13px;color:#a9c4dc}
+
+/* Sections */
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;
+  padding:22px;margin:0 0 18px;box-shadow:var(--shadow)}
+h2{margin:0 0 6px;font-size:22px;letter-spacing:-.3px}
+.lead{margin:0 0 16px;color:var(--muted);line-height:1.6;font-size:15px}
+h3.step{margin:20px 0 10px;font-size:16px}
+h3.step:first-of-type{margin-top:4px}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  background:var(--teal);color:#fff;font-size:14px;font-weight:800;margin-right:8px;vertical-align:-6px}
+
+/* Credentials */
+.cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.cred-grid{grid-template-columns:1fr}}
+.cred{background:var(--panel2);border:1.5px dashed var(--line);border-radius:14px;padding:14px 16px}
+.cred label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.6px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.cred-row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.cred code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:21px;font-weight:700;word-break:break-all}
+.copy-btn{flex:0 0 auto;background:var(--teal);color:#fff;border:0;border-radius:10px;
+  font:inherit;font-weight:700;font-size:14px;padding:9px 14px;cursor:pointer;min-height:40px}
+.copy-btn:hover{filter:brightness(1.1)}
+.note{font-size:13.5px;color:var(--muted);line-height:1.6;margin:14px 0 0}
+.warn{background:#fff4e0;border:1px solid #f2cf8f;color:#7a5200;border-radius:12px;
+  padding:12px 14px;font-size:14px;line-height:1.55;margin-top:14px}
+@media (prefers-color-scheme: dark){.warn{background:#3a2c10;border-color:#7a5c1c;color:#f2cf8f}}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{flex:1 1 auto;background:var(--panel2);border:1.5px solid var(--line);color:var(--ink);
+  border-radius:12px;font:inherit;font-weight:700;font-size:14.5px;padding:11px 10px;cursor:pointer;min-height:46px}
+.tab[aria-selected="true"]{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.tab small{display:block;font-weight:600;font-size:11.5px;opacity:.75;margin-top:2px}
+.panel{display:none}
+.panel.active{display:block}
+.proto-desc{color:var(--muted);line-height:1.65;font-size:15px;margin:0 0 6px}
+.tag{display:inline-block;background:var(--chip);color:var(--teal-d);font-weight:700;
+  font-size:12.5px;border-radius:999px;padding:4px 11px;margin:0 6px 10px 0}
+@media (prefers-color-scheme: dark){.tag{color:#3fd6b8}}
+
+/* Server picker */
+.servers{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+@media(max-width:420px){.servers{grid-template-columns:1fr 1fr}}
+.srv{text-align:left;background:var(--panel2);border:2px solid var(--line);border-radius:14px;
+  padding:12px;cursor:pointer;font:inherit;color:var(--ink);min-height:64px}
+.srv:hover{border-color:var(--teal)}
+.srv[aria-pressed="true"]{border-color:var(--teal);background:var(--chip)}
+.srv .cc{display:inline-block;background:var(--navy2);color:#fff;font-weight:800;font-size:12px;
+  border-radius:6px;padding:3px 7px;letter-spacing:.5px}
+.srv .name{display:block;font-weight:700;font-size:15px;margin-top:7px}
+.srv .host{display:block;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--muted);margin-top:2px;word-break:break-all}
+.load{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;margin-top:7px}
+.load-rendah{background:#dcf5e9;color:#0b6e4f}
+.load-sedang{background:#fdf0d3;color:#8a5d00}
+.load-tinggi{background:#fde3e3;color:#9c2b2b}
+@media (prefers-color-scheme: dark){
+  .load-rendah{background:#0f3a2c;color:#5fe3b3}.load-sedang{background:#3d3010;color:#f2cf8f}
+  .load-tinggi{background:#402020;color:#ff9d9d}}
+.ports{display:flex;flex-wrap:wrap;gap:10px}
+.port{background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:10px 14px;
+  cursor:pointer;font:inherit;color:var(--ink);text-align:left;min-height:52px}
+.port b{font-size:15px}
+.port small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.port[aria-pressed="true"]{border-color:var(--teal);background:var(--chip)}
+.summary{background:var(--panel2);border:1px solid var(--line);border-radius:14px;
+  padding:16px;margin:20px 0 14px;font-size:15px;line-height:1.7}
+.summary code{font-family:ui-monospace,Consolas,monospace;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.actions .btn{flex:1 1 220px}
+
+/* Host list rows */
+.host-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel2);
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.host-row .cc{background:var(--navy2);color:#fff;font-weight:800;font-size:12px;border-radius:6px;padding:4px 8px}
+.host-row .grow{flex:1 1 180px;min-width:0}
+.host-row .grow b{display:block;font-size:15.5px}
+.host-row .grow code{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;color:var(--muted);word-break:break-all}
+
+/* Recommendation */
+.need-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.need{background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:16px;
+  cursor:pointer;font:inherit;color:var(--ink);text-align:left;min-height:76px}
+.need b{display:block;font-size:15.5px;margin-bottom:4px}
+.need span{color:var(--muted);font-size:13.5px;line-height:1.5}
+.need:hover,.need[aria-pressed="true"]{border-color:var(--teal)}
+.reco{display:none;margin-top:14px;background:var(--chip);border-radius:14px;padding:16px;line-height:1.65;font-size:15px}
+.reco.show{display:block}
+
+/* Server table -> stacked rows */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filter{background:var(--panel2);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;
+  font:inherit;font-weight:700;font-size:13.5px;padding:9px 15px;cursor:pointer;min-height:40px}
+.filter[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.search{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);
+  border-radius:12px;background:var(--panel2);color:var(--ink);margin-bottom:14px;min-height:46px}
+.srv-list{display:grid;gap:10px}
+.srv-item{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);
+  border-radius:14px;padding:13px 15px;background:var(--panel2)}
+.srv-item .cc{background:var(--navy2);color:#fff;font-weight:800;font-size:12px;border-radius:6px;padding:4px 8px}
+.srv-item .grow{flex:1 1 170px;min-width:0}
+.srv-item b{display:block}
+.srv-item code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--muted);word-break:break-all}
+.proto-chips{display:flex;gap:6px;flex-wrap:wrap}
+.proto-chips span{background:var(--panel);border:1px solid var(--line);border-radius:999px;
+  font-size:12px;font-weight:700;padding:4px 10px}
+.online{color:var(--teal-d);font-weight:800;font-size:13px}
+@media (prefers-color-scheme: dark){.online{color:#3fd6b8}}
+.empty{color:var(--muted);text-align:center;padding:22px 0;display:none}
+
+/* Steps + FAQ */
+ol.steps{margin:0;padding-left:22px;line-height:1.75;font-size:15px}
+ol.steps li{margin-bottom:6px}
+details{border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-bottom:10px;background:var(--panel2)}
+summary{font-weight:700;cursor:pointer;padding:12px 0;font-size:15.5px}
+details p{margin:0 0 14px;color:var(--muted);line-height:1.65;font-size:14.5px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cmp{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel2)}
+.cmp h3{margin:0 0 8px;font-size:16px}
+.cmp ul{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7;padding:6px 10px 0}
+footer .btn{margin:8px 0 14px}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:var(--navy);color:#fff;font-weight:700;font-size:14.5px;
+  padding:13px 20px;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.3);opacity:0;
+  transition:transform .25s ease,opacity .25s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-in">
+      <div class="hero-top">
+        <div class="shield" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 4.5 5v6c0 4.9 3.2 8.4 7.5 10.5C16.3 19.4 19.5 15.9 19.5 11V5L12 2.5Z" fill="#2fe0b8" opacity=".28"/><path d="M12 2.5 4.5 5v6c0 4.9 3.2 8.4 7.5 10.5C16.3 19.4 19.5 15.9 19.5 11V5L12 2.5Z" stroke="#2fe0b8" stroke-width="1.7"/><path d="m8.6 12.1 2.3 2.3 4.5-4.7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h1>VPN <span class="gratis">Gratis</span> VPNBook</h1>
+          <p class="sub">VPN gratis tanpa daftar dan tanpa batas bandwidth dari
+            <b>www.vpnbook.com</b> — server di Amerika, Kanada, Inggris, Jerman, Prancis, dan Polandia.</p>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge"><b>16</b> server online</span>
+        <span class="badge"><b>6</b> negara</span>
+        <span class="badge">Tanpa daftar</span>
+        <span class="badge">OpenVPN · WireGuard · Outline · PPTP</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#protokol">Pilih Server &amp; Sambungkan</a>
+        <a class="btn btn-ghost" href="https://www.vpnbook.com/status" target="_blank" rel="noopener">Status Server Langsung</a>
+      </div>
+      <p class="snapshot">Data server &amp; kata sandi diperbarui 8 Desember 2026 dari vpnbook.com.
+        Server paling sepi saat dicek: Inggris 2 (uk68), Prancis 1 (fr200), Kanada 3 (ca225).</p>
+    </div>
+  </header>
+
+  <!-- Credentials -->
+  <section class="card" aria-labelledby="cred-h">
+    <h2 id="cred-h">Nama Pengguna &amp; Kata Sandi</h2>
+    <p class="lead">Satu akun bersama untuk semua server OpenVPN dan PPTP. Tidak perlu mendaftar.</p>
+    <div class="cred-grid">
+      <div class="cred">
+        <label for="user-val">Nama pengguna</label>
+        <div class="cred-row">
+          <code id="user-val">vpnbook</code>
+          <button class="copy-btn" type="button" data-copy="vpnbook">Salin</button>
+        </div>
+      </div>
+      <div class="cred">
+        <label for="pass-val">Kata sandi</label>
+        <div class="cred-row">
+          <code id="pass-val">94ewr2x</code>
+          <button class="copy-btn" type="button" data-copy="94ewr2x">Salin</button>
+        </div>
+      </div>
+    </div>
+    <div class="warn"><b>Perhatian:</b> kata sandi diganti VPNBook setiap 1–2 minggu
+      (terakhir 8 Desember 2026). Kalau login gagal, cek kata sandi terbaru di
+      <a href="https://www.vpnbook.com/freevpn/openvpn" target="_blank" rel="noopener">halaman OpenVPN VPNBook</a>.</div>
+  </section>
+
+  <!-- Recommendation -->
+  <section class="card" aria-labelledby="reco-h">
+    <h2 id="reco-h">Bingung Pilih yang Mana?</h2>
+    <p class="lead">Ketuk kebutuhanmu, nanti diarahkan ke protokol yang paling cocok.</p>
+    <div class="need-grid">
+      <button class="need" type="button" data-need="wireguard"><b>Paling cepat</b><span>Buat browsing dan nonton, koneksi ringan di HP.</span></button>
+      <button class="need" type="button" data-need="openvpn"><b>Paling aman, sulit diblokir</b><span>Untuk jaringan kantor/sekolah yang ketat.</span></button>
+      <button class="need" type="button" data-need="outline"><b>Praktis, satu kunci akses</b><span>Tinggal tempel kunci di aplikasi Outline.</span></button>
+      <button class="need" type="button" data-need="proxy"><b>Tanpa instal aplikasi</b><span>Buka situs lewat browser saja, satu tab.</span></button>
+    </div>
+    <div class="reco" id="reco-box" role="status"></div>
+  </section>
+
+  <!-- Protocols -->
+  <section class="card" id="protokol" aria-labelledby="proto-h">
+    <h2 id="proto-h">Pilih Protokol &amp; Server</h2>
+    <p class="lead">Pilih protokol, pilih server, lalu lanjut unduh konfigurasinya di VPNBook dan impor ke aplikasi VPN di HP atau komputer.</p>
+
+    <div class="tabs" role="tablist" aria-label="Protokol VPN">
+      <button class="tab" role="tab" id="tab-openvpn" aria-controls="panel-openvpn" aria-selected="true" data-tab="openvpn">OpenVPN<small>Paling aman</small></button>
+      <button class="tab" role="tab" id="tab-wireguard" aria-controls="panel-wireguard" aria-selected="false" data-tab="wireguard">WireGuard<small>Paling cepat</small></button>
+      <button class="tab" role="tab" id="tab-outline" aria-controls="panel-outline" aria-selected="false" data-tab="outline">Outline<small>Kunci akses</small></button>
+      <button class="tab" role="tab" id="tab-pptp" aria-controls="panel-pptp" aria-selected="false" data-tab="pptp">PPTP<small>Tanpa aplikasi</small></button>
+      <button class="tab" role="tab" id="tab-proxy" aria-controls="panel-proxy" aria-selected="false" data-tab="proxy">Web Proxy<small>Lewat browser</small></button>
+    </div>
+
+    <!-- OpenVPN -->
+    <div class="panel active" id="panel-openvpn" role="tabpanel" aria-labelledby="tab-openvpn">
+      <span class="tag">Direkomendasikan</span><span class="tag">Sulit diblokir</span>
+      <p class="proto-desc">Protokol paling aman menurut VPNBook dan bekerja di hampir semua jaringan.
+        Unduh file <b>.ovpn</b>, impor ke aplikasi OpenVPN Connect, lalu masuk dengan nama pengguna dan kata sandi di atas.</p>
+      <h3 class="step"><span class="num">1</span>Pilih server</h3>
+      <div class="servers" id="ovpn-servers"></div>
+      <h3 class="step"><span class="num">2</span>Pilih port</h3>
+      <div class="ports" id="ovpn-ports"></div>
+      <div class="summary" id="ovpn-summary"></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.vpnbook.com/freevpn/openvpn" target="_blank" rel="noopener">Unduh File .ovpn di VPNBook</a>
+        <button class="btn btn-outline" type="button" id="ovpn-copy">Salin Nama Server</button>
+      </div>
+      <p class="note">Di halaman VPNBook, pilih server dan port yang sama seperti pilihanmu di sini, lalu unduh file konfigurasinya.</p>
+    </div>
+
+    <!-- WireGuard -->
+    <div class="panel" id="panel-wireguard" role="tabpanel" aria-labelledby="tab-wireguard">
+      <span class="tag">Modern</span><span class="tag">Konfigurasi berlaku 7 hari</span>
+      <p class="proto-desc">Protokol modern yang lebih cepat dari OpenVPN. Buat konfigurasi unik di VPNBook,
+        lalu impor file <b>.conf</b> atau pindai kode QR dengan aplikasi WireGuard. Satu konfigurasi hanya untuk satu perangkat.</p>
+      <h3 class="step"><span class="num">1</span>Pilih server</h3>
+      <div class="servers" id="wg-servers"></div>
+      <h3 class="step"><span class="num">2</span>Pilih port (UDP)</h3>
+      <div class="ports" id="wg-ports"></div>
+      <div class="summary" id="wg-summary"></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.vpnbook.com/freevpn/wireguard-vpn" target="_blank" rel="noopener">Buat Konfigurasi WireGuard</a>
+        <button class="btn btn-outline" type="button" id="wg-copy">Salin Nama Server</button>
+      </div>
+      <p class="note">Setelah 7 hari konfigurasi kedaluwarsa — buat lagi yang baru di halaman yang sama, gratis dan tanpa akun.</p>
+    </div>
+
+    <!-- Outline -->
+    <div class="panel" id="panel-outline" role="tabpanel" aria-labelledby="tab-outline">
+      <span class="tag">Cepat</span><span class="tag">Sulit dideteksi</span>
+      <p class="proto-desc">Outline memakai protokol Shadowsocks dari Google Jigsaw. Tidak pakai nama pengguna —
+        cukup salin <b>kunci akses</b> server pilihanmu di VPNBook, lalu tempel di aplikasi Outline dan ketuk Connect.
+        Kunci diganti bersama kata sandi setiap 1–2 minggu.</p>
+      <div id="outline-hosts"></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.vpnbook.com/freevpn/outline-vpn" target="_blank" rel="noopener">Salin Kunci Akses di VPNBook</a>
+      </div>
+    </div>
+
+    <!-- PPTP -->
+    <div class="panel" id="panel-pptp" role="tabpanel" aria-labelledby="tab-pptp">
+      <span class="tag">Tanpa aplikasi tambahan</span><span class="tag">Keamanan dasar</span>
+      <p class="proto-desc">PPTP bisa diatur langsung dari pengaturan VPN bawaan perangkat, tanpa instal aplikasi.
+        Tapi keamanannya dasar dan mudah diblokir — pakai hanya kalau protokol lain tidak bisa, dan jangan untuk hal sensitif.
+        Masuk dengan nama pengguna <b>vpnbook</b> dan kata sandi di atas.</p>
+      <div id="pptp-hosts"></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.vpnbook.com/freevpn" target="_blank" rel="noopener">Lihat di VPNBook</a>
+        <a class="btn btn-outline" href="https://www.vpnbook.com/howto" target="_blank" rel="noopener">Panduan Pengaturan</a>
+      </div>
+    </div>
+
+    <!-- Web Proxy -->
+    <div class="panel" id="panel-proxy" role="tabpanel" aria-labelledby="tab-proxy">
+      <span class="tag">Tanpa instal</span><span class="tag">SSL 256-bit</span>
+      <p class="proto-desc">Web proxy membuka situs lewat server VPNBook langsung dari browser — tanpa aplikasi dan tanpa daftar.
+        Tempel alamat situs, pilih server Amerika, Inggris, atau Kanada, lalu ketuk <b>Browse Anonymously</b>.
+        Hanya melindungi tab browser itu; untuk semua aplikasi, pakai VPN di atas.</p>
+      <div id="proxy-hosts"></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.vpnbook.com/webproxy" target="_blank" rel="noopener">Buka Web Proxy VPNBook</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- All servers -->
+  <section class="card" aria-labelledby="all-h">
+    <h2 id="all-h">Semua Server</h2>
+    <p class="lead">13 server VPN dan 3 web proxy, semuanya online saat dicek 8 Desember 2026.
+      Beban server berubah-ubah — cek yang paling sepi di
+      <a href="https://www.vpnbook.com/status" target="_blank" rel="noopener">halaman status VPNBook</a>.</p>
+    <input class="search" id="srv-search" type="search" placeholder="Cari negara atau nama server, mis. Jerman / de20" aria-label="Cari server">
+    <div class="filters" id="srv-filters">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">Semua</button>
+      <button class="filter" type="button" data-filter="OpenVPN" aria-pressed="false">OpenVPN</button>
+      <button class="filter" type="button" data-filter="WireGuard" aria-pressed="false">WireGuard</button>
+      <button class="filter" type="button" data-filter="Outline" aria-pressed="false">Outline</button>
+      <button class="filter" type="button" data-filter="PPTP" aria-pressed="false">PPTP</button>
+      <button class="filter" type="button" data-filter="Web Proxy" aria-pressed="false">Web Proxy</button>
+    </div>
+    <div class="srv-list" id="srv-list"></div>
+    <p class="empty" id="srv-empty">Tidak ada server yang cocok. Coba kata lain.</p>
+  </section>
+
+  <!-- Compare -->
+  <section class="card" aria-labelledby="cmp-h">
+    <h2 id="cmp-h">Perbandingan Protokol</h2>
+    <p class="lead">Ringkasan dari tabel resmi VPNBook.</p>
+    <div class="compare">
+      <div class="cmp"><h3>OpenVPN</h3><ul><li>Kecepatan: bagus</li><li>Keamanan: sangat baik</li><li>Sulit diblokir</li><li>Perlu aplikasi OpenVPN</li></ul></div>
+      <div class="cmp"><h3>WireGuard</h3><ul><li>Kecepatan: sangat baik</li><li>Keamanan: sangat baik</li><li>Konfigurasi 7 hari</li><li>Perlu aplikasi WireGuard</li></ul></div>
+      <div class="cmp"><h3>Outline</h3><ul><li>Kecepatan: sangat baik</li><li>Keamanan: bagus</li><li>Sulit diblokir</li><li>Perlu aplikasi Outline</li></ul></div>
+      <div class="cmp"><h3>PPTP</h3><ul><li>Kecepatan: bagus</li><li>Keamanan: dasar</li><li>Mudah diblokir</li><li>Tanpa aplikasi tambahan</li></ul></div>
+    </div>
+  </section>
+
+  <!-- How to -->
+  <section class="card" aria-labelledby="how-h">
+    <h2 id="how-h">Cara Pakai di HP</h2>
+    <ol class="steps">
+      <li>Pilih protokol di atas — untuk pemula, <b>WireGuard</b> paling cepat atau <b>OpenVPN</b> paling aman.</li>
+      <li>Instal aplikasi resminya dari Play Store / App Store: <b>WireGuard</b>, <b>OpenVPN Connect</b>, atau <b>Outline</b>.</li>
+      <li>Ketuk tombol unduh/buat konfigurasi, pilih server dan port yang sama di VPNBook.</li>
+      <li>Impor file <b>.conf</b> / <b>.ovpn</b> ke aplikasi (atau pindai kode QR untuk WireGuard).</li>
+      <li>Untuk OpenVPN, masukkan nama pengguna <b>vpnbook</b> dan kata sandi di halaman ini.</li>
+      <li>Nyalakan VPN-nya. Kalau gagal, ganti port (coba TCP 443) atau ganti server yang lebih sepi.</li>
+    </ol>
+    <p class="note">Panduan lengkap per perangkat ada di
+      <a href="https://www.vpnbook.com/howto" target="_blank" rel="noopener">vpnbook.com/howto</a>.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card" aria-labelledby="faq-h">
+    <h2 id="faq-h">Pertanyaan Umum</h2>
+    <details>
+      <summary>Apakah benar-benar gratis dan tanpa daftar?</summary>
+      <p>Ya. Server, file konfigurasi, dan kode QR gratis tanpa akun. VPNBook dibiayai iklan dan donasi.
+        Server gratis dipakai banyak orang, jadi bisa melambat saat ramai.</p>
+    </details>
+    <details>
+      <summary>Login gagal, kenapa?</summary>
+      <p>Kata sandi diganti setiap 1–2 minggu. Cek kata sandi terbaru di
+        <a href="https://www.vpnbook.com/freevpn/openvpn" target="_blank" rel="noopener">halaman OpenVPN VPNBook</a>,
+        lalu masuk lagi dengan nama pengguna <b>vpnbook</b>.</p>
+    </details>
+    <details>
+      <summary>Port mana yang dipilih?</summary>
+      <p>Mulai dari <b>TCP 443</b> (port HTTPS) untuk OpenVPN — paling mudah menembus firewall.
+        Kalau terblokir coba TCP 80, UDP 53 untuk jaringan terbatas, atau UDP 25000 untuk kecepatan terbaik.
+        Untuk WireGuard mulai dari UDP 443, lalu 123, 80, atau 25018.</p>
+    </details>
+    <details>
+      <summary>WireGuard tiba-tiba berhenti?</summary>
+      <p>Konfigurasi WireGuard berlaku 7 hari dan hanya untuk satu perangkat. Buat konfigurasi baru di
+        <a href="https://www.vpnbook.com/freevpn/wireguard-vpn" target="_blank" rel="noopener">halaman WireGuard VPNBook</a>.</p>
+    </details>
+    <details>
+      <summary>Server mana yang paling cepat?</summary>
+      <p>Pilih server dengan beban rendah dan tidak terlalu jauh. Saat halaman ini dibuat, yang paling sepi
+        Inggris 2 (uk68) dan Prancis 1 (fr200). Beban terbaru bisa dilihat di
+        <a href="https://www.vpnbook.com/status" target="_blank" rel="noopener">halaman status server</a>.</p>
+    </details>
+    <details>
+      <summary>Web proxy atau VPN?</summary>
+      <p>Web proxy membuka satu situs di satu tab browser tanpa instal apa pun. VPN mengenkripsi semua
+        aplikasi di perangkat. Untuk privasi menyeluruh, pakai VPN.</p>
+    </details>
+  </section>
+
+  <footer>
+    <a class="btn btn-outline" href="https://devxyz123.blogspot.com/" target="_blank" rel="noopener">Kunjungi Blog devxyz123.blogspot.com</a>
+    <div>Sumber data: <a href="https://www.vpnbook.com/freevpn" target="_blank" rel="noopener">vpnbook.com/freevpn</a> ·
+      diperbarui 8 Desember 2026. Layanan VPN disediakan oleh VPNBook; halaman ini hanya membantu memilih server dan konfigurasi.</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var VPN_SERVERS = [
+  {cc:"US", country:"Amerika Serikat", name:"Amerika 1", host:"us16.vpnbook.com", load:"tinggi", protos:["OpenVPN","WireGuard"]},
+  {cc:"US", country:"Amerika Serikat", name:"Amerika 2", host:"us178.vpnbook.com", load:"sedang", protos:["OpenVPN","WireGuard"]},
+  {cc:"CA", country:"Kanada", name:"Kanada 1", host:"ca149.vpnbook.com", load:"tinggi", protos:["OpenVPN","WireGuard"]},
+  {cc:"CA", country:"Kanada", name:"Kanada 2", host:"ca196.vpnbook.com", load:"tinggi", protos:["OpenVPN","WireGuard"]},
+  {cc:"GB", country:"Inggris", name:"Inggris 1", host:"uk205.vpnbook.com", load:"tinggi", protos:["OpenVPN","WireGuard"]},
+  {cc:"GB", country:"Inggris", name:"Inggris 2", host:"uk68.vpnbook.com", load:"rendah", protos:["OpenVPN","WireGuard"]},
+  {cc:"DE", country:"Jerman", name:"Jerman 1", host:"de20.vpnbook.com", load:"tinggi", protos:["OpenVPN","WireGuard"]},
+  {cc:"DE", country:"Jerman", name:"Jerman 2", host:"de220.vpnbook.com", load:"tinggi", protos:["OpenVPN","WireGuard"]},
+  {cc:"FR", country:"Prancis", name:"Prancis 1", host:"fr200.vpnbook.com", load:"rendah", protos:["OpenVPN","WireGuard"]},
+  {cc:"FR", country:"Prancis", name:"Prancis 2", host:"fr231.vpnbook.com", load:"tinggi", protos:["OpenVPN","WireGuard"]},
+  {cc:"PL", country:"Polandia", name:"Polandia 1", host:"pl134.vpnbook.com", load:"sedang", protos:["Outline","PPTP"]},
+  {cc:"PL", country:"Polandia", name:"Polandia 2", host:"pl140.vpnbook.com", load:"sedang", protos:["Outline","PPTP"]},
+  {cc:"CA", country:"Kanada", name:"Kanada 3", host:"ca225.vpnbook.com", load:"rendah", protos:["Outline","PPTP"]}
+];
+var PROXIES = [
+  {cc:"US", country:"Amerika Serikat", name:"Proxy Amerika", host:"usproxy.vpnbook.net", load:"tinggi", protos:["Web Proxy"]},
+  {cc:"GB", country:"Inggris", name:"Proxy Inggris", host:"ukproxy.vpnbook.net", load:"sedang", protos:["Web Proxy"]},
+  {cc:"CA", country:"Kanada", name:"Proxy Kanada", host:"caproxy.vpnbook.net", load:"sedang", protos:["Web Proxy"]}
+];
+var LOAD_LABEL = {rendah:"Beban rendah", sedang:"Beban sedang", tinggi:"Beban tinggi"};
+
+function el(tag, cls, text){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(text != null) n.textContent = text;
+  return n;
+}
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+function copyText(text, label){
+  function done(){ toast((label || text) + " tersalin"); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ toast("Gagal menyalin — salin manual: " + text); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+}
+document.querySelectorAll("[data-copy]").forEach(function(b){
+  b.addEventListener("click", function(){ copyText(b.getAttribute("data-copy")); });
+});
+
+/* Tabs */
+function showTab(key, scroll){
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.setAttribute("aria-selected", t.getAttribute("data-tab") === key ? "true" : "false");
+  });
+  document.querySelectorAll(".panel").forEach(function(p){
+    p.classList.toggle("active", p.id === "panel-" + key);
+  });
+  if(scroll) document.getElementById("protokol").scrollIntoView({behavior:"smooth", block:"start"});
+}
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){ showTab(t.getAttribute("data-tab"), false); });
+});
+
+/* Recommendation */
+var RECO = {
+  wireguard: "<b>WireGuard</b> paling cocok: paling cepat dan mudah, konfigurasi berlaku 7 hari per perangkat.",
+  openvpn: "<b>OpenVPN</b> paling cocok: keamanan sangat baik dan sulit diblokir, mulai dari port TCP 443.",
+  outline: "<b>Outline</b> paling cocok: cukup tempel satu kunci akses di aplikasi Outline, tanpa nama pengguna.",
+  proxy: "<b>Web Proxy</b> paling cocok: buka situs langsung dari browser, tanpa instal aplikasi."
+};
+document.querySelectorAll("[data-need]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("[data-need]").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    var key = b.getAttribute("data-need");
+    var box = document.getElementById("reco-box");
+    box.innerHTML = RECO[key] + ' <a href="#protokol" id="reco-go">Buka pilihan ini</a>';
+    box.classList.add("show");
+    document.getElementById("reco-go").addEventListener("click", function(ev){
+      ev.preventDefault(); showTab(key, true);
+    });
+  });
+});
+
+/* Server + port pickers */
+function buildPicker(serverBoxId, portBoxId, summaryId, ports, defaultHost, summaryFn){
+  var state = {host: defaultHost, port: ports[0].value};
+  var serverBox = document.getElementById(serverBoxId);
+  var portBox = document.getElementById(portBoxId);
+  var summary = document.getElementById(summaryId);
+  function server(){ return VPN_SERVERS.filter(function(s){ return s.host === state.host; })[0]; }
+  function render(){
+    summary.innerHTML = summaryFn(server(), state.port);
+  }
+  VPN_SERVERS.filter(function(s){ return s.protos.indexOf("OpenVPN") >= 0; }).forEach(function(s){
+    var b = el("button", "srv");
+    b.type = "button";
+    b.setAttribute("aria-pressed", s.host === state.host ? "true" : "false");
+    b.appendChild(el("span", "cc", s.cc));
+    b.appendChild(el("span", "name", s.name));
+    b.appendChild(el("span", "host", s.host));
+    b.appendChild(el("span", "load load-" + s.load, LOAD_LABEL[s.load]));
+    b.addEventListener("click", function(){
+      state.host = s.host;
+      serverBox.querySelectorAll(".srv").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      render();
+    });
+    serverBox.appendChild(b);
+  });
+  ports.forEach(function(p, i){
+    var b = el("button", "port");
+    b.type = "button";
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.appendChild(el("b", null, p.value));
+    b.appendChild(el("small", null, p.hint));
+    b.addEventListener("click", function(){
+      state.port = p.value;
+      portBox.querySelectorAll(".port").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      render();
+    });
+    portBox.appendChild(b);
+  });
+  render();
+  return state;
+}
+var ovpnState = buildPicker("ovpn-servers", "ovpn-ports", "ovpn-summary",
+  [{value:"TCP 443", hint:"HTTPS — coba ini dulu"},
+   {value:"TCP 80", hint:"HTTP — kalau 443 terblokir"},
+   {value:"UDP 53", hint:"Untuk jaringan terbatas"},
+   {value:"UDP 25000", hint:"Kecepatan terbaik"}],
+  "uk68.vpnbook.com",
+  function(s, port){
+    return "Pilihanmu: <b>" + s.name + "</b> (" + s.country + ") · <code>" + s.host + "</code> · port <b>" + port + "</b>.<br>" +
+      "Unduh file .ovpn server ini di VPNBook, impor ke OpenVPN Connect, lalu masuk sebagai <code>vpnbook</code> / <code>94ewr2x</code>.";
+  });
+var wgState = buildPicker("wg-servers", "wg-ports", "wg-summary",
+  [{value:"UDP 443", hint:"HTTPS — coba ini dulu"},
+   {value:"UDP 123", hint:"NTP — sering lolos di Wi-Fi umum"},
+   {value:"UDP 80", hint:"HTTP — kalau 443 gagal"},
+   {value:"UDP 25018", hint:"Port tinggi — tercepat"}],
+  "fr200.vpnbook.com",
+  function(s, port){
+    return "Pilihanmu: <b>" + s.name + "</b> (" + s.country + ") · <code>" + s.host + "</code> · port <b>" + port + "</b>.<br>" +
+      "Buat konfigurasinya di VPNBook, lalu impor file .conf atau pindai kode QR di aplikasi WireGuard. Berlaku 7 hari.";
+  });
+document.getElementById("ovpn-copy").addEventListener("click", function(){ copyText(ovpnState.host, "Nama server"); });
+document.getElementById("wg-copy").addEventListener("click", function(){ copyText(wgState.host, "Nama server"); });
+
+/* Host rows (Outline / PPTP / Proxy) */
+function hostRows(boxId, list){
+  var box = document.getElementById(boxId);
+  list.forEach(function(s){
+    var row = el("div", "host-row");
+    row.appendChild(el("span", "cc", s.cc));
+    var grow = el("div", "grow");
+    grow.appendChild(el("b", null, s.name + " — " + s.country));
+    grow.appendChild(el("code", null, s.host));
+    row.appendChild(grow);
+    row.appendChild(el("span", "load load-" + s.load, LOAD_LABEL[s.load]));
+    var btn = el("button", "copy-btn", "Salin");
+    btn.type = "button";
+    btn.addEventListener("click", function(){ copyText(s.host, "Nama server"); });
+    row.appendChild(btn);
+    box.appendChild(row);
+  });
+}
+hostRows("outline-hosts", VPN_SERVERS.filter(function(s){ return s.protos.indexOf("Outline") >= 0; }));
+hostRows("pptp-hosts", VPN_SERVERS.filter(function(s){ return s.protos.indexOf("PPTP") >= 0; }));
+hostRows("proxy-hosts", PROXIES);
+
+/* All servers list */
+var ALL = VPN_SERVERS.concat(PROXIES);
+var activeFilter = "all";
+function renderList(){
+  var q = document.getElementById("srv-search").value.trim().toLowerCase();
+  var list = document.getElementById("srv-list");
+  list.innerHTML = "";
+  var shown = 0;
+  ALL.forEach(function(s){
+    if(activeFilter !== "all" && s.protos.indexOf(activeFilter) < 0) return;
+    var hay = (s.name + " " + s.country + " " + s.host + " " + s.cc).toLowerCase();
+    if(q && hay.indexOf(q) < 0) return;
+    shown++;
+    var item = el("div", "srv-item");
+    item.appendChild(el("span", "cc", s.cc));
+    var grow = el("div", "grow");
+    grow.appendChild(el("b", null, s.name + " — " + s.country));
+    grow.appendChild(el("code", null, s.host));
+    item.appendChild(grow);
+    var chips = el("div", "proto-chips");
+    s.protos.forEach(function(p){ chips.appendChild(el("span", null, p)); });
+    item.appendChild(chips);
+    item.appendChild(el("span", "load load-" + s.load, LOAD_LABEL[s.load]));
+    item.appendChild(el("span", "online", "● Online"));
+    var btn = el("button", "copy-btn", "Salin");
+    btn.type = "button";
+    btn.addEventListener("click", function(){ copyText(s.host, "Nama server"); });
+    item.appendChild(btn);
+    list.appendChild(item);
+  });
+  document.getElementById("srv-empty").style.display = shown ? "none" : "block";
+}
+document.getElementById("srv-search").addEventListener("input", renderList);
+document.querySelectorAll("#srv-filters .filter").forEach(function(b){
+  b.addEventListener("click", function(){
+    activeFilter = b.getAttribute("data-filter");
+    document.querySelectorAll("#srv-filters .filter").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    renderList();
+  });
+});
+renderList();
+</script>
+</body>
+</html>
